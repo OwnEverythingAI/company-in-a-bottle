@@ -73,6 +73,11 @@
       "maximum": 1,
       "description": "Compiler addition. Required for badge=inferred; null otherwise."
     },
+    "decidedAt": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}(-\\d{2})?(-\\d{2})?$",
+      "description": "Compiler addition. ISO date (YYYY, YYYY-MM, or YYYY-MM-DD) a decision was made; drives the timeline. Only meaningful for kind=decision."
+    },
     "question": {
       "type": ["string", "null"],
       "maxLength": 500,

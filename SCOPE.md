@@ -30,9 +30,9 @@ Both drivers share one core, one schema, one `.bottle` format, one set of guardr
 
 | Act | Name | What it does | Ships |
 |---|---|---|---|
-| **1** | **Compile** | Footprint → cited, contradiction-checked Business Memory (`fact`/`decision`/`playbook`/`learning`); queryable over local MCP | Wed 7 PM demo |
-| **2** | **Interrogate** | The tool becomes the new hire and asks the 40 questions the docs don't answer; answers become memory entries; coverage score | Thu |
-| **3** | **Bottle / pour** | Whole-workspace bootstrapper: memory + CRM + Support + Docs + Projects + Starter Pack + pre-seeded Approvals Inbox + Bottle Report; `bottle pour` into a real OwnEverything workspace — and `pour` orchestrates the OE spin-up (docker/desktop/Render) so it's still one command | Fri |
+| **1** | **Compile** | Footprint → cited, contradiction-checked Business Memory (`fact`/`decision`/`playbook`/`learning`); queryable over local MCP | **Shipped** — Wed demo |
+| **2** | **Interrogate** | The tool becomes the new hire and asks the 40 questions the docs don't answer; answers become memory entries; coverage score | **Shipped** — Thu |
+| **3** | **Bottle / pour** | Whole-workspace bootstrapper: memory + CRM + Support + Docs + Projects + Starter Pack + pre-seeded Approvals Inbox + Bottle Report; `bottle pour` into a real OwnEverything workspace — and `pour` orchestrates the OE spin-up (docker/desktop/Render) so it's still one command | **Core shipped** (pour via MCP; docker/desktop orchestration post-event) — Fri |
 | **4** | **Dry-run** | Simulate a week of operations at 100× speed against the compiled memory; humans are the approval bottleneck; postmortem report of gaps | Sat (stretch) |
 
 If time collapses, Acts 1–2 + `pour` stand alone as a complete, differentiated entry. **Friday go/no-go gate:** dry-run never jeopardizes docs, video, or submission.

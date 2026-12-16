@@ -10,7 +10,30 @@ Every team adopting AI agents hits the same cold start: the agent has tools but 
 
 ## Status
 
-Pre-alpha, built in the open during the [Fireworks Ultra-Fast Buildathon](https://ultra-fast-buildathon.fireworks.ai) (Dec 14–20, 2026). See [SCOPE.md](SCOPE.md) for the full plan. Nothing here is production-ready yet; the guardrails below are already enforced by design.
+Working **pre-alpha, implemented end-to-end**: Acts 1–3 (compile, interrogate, bottle/pour) run today — crawler with robots.txt + PII scrubbing, schema-validated extraction, contradiction/supersession checks, review UI, self-contained HTML report, portable `.bottle` bundle, stdio MCP server, `AGENTS.md`/`CLAUDE.md` context generation, and `bottle pour` into OwnEverything via its MCP HTTP transport (writes that hit the workspace's approval policy land in its Approvals Inbox — by design). Act 4 (dry-run) is planned. 25 tests pass (`npm test`). Zero npm dependencies (Node ≥ 22.5: built-in SQLite + FTS5).
+
+Built in the open during the [Fireworks Ultra-Fast Buildathon](https://ultra-fast-buildathon.fireworks.ai) (Dec 14–20, 2026). See [SCOPE.md](SCOPE.md) for the full plan. The guardrails below are enforced by the code, not just promised.
+
+## Quick start
+
+```bash
+# Direct mode — Fireworks API key (or any OpenAI-compatible --endpoint)
+BOTTLE_API_KEY=... npx company-in-a-bottle https://yourco.com --self
+
+# Or bottle your own repo's docs folder, no network crawl needed
+npx company-in-a-bottle ./docs --self
+
+# Skill mode — no API key: your own agent does the extraction
+npx company-in-a-bottle install-skill      # or copy skills/company-in-a-bottle into your agent's skills dir
+# then ask your agent: "bottle this repo"
+
+# After review:
+npx company-in-a-bottle report && npx company-in-a-bottle bundle
+npx company-in-a-bottle serve              # local MCP server over stdio
+npx company-in-a-bottle pour --url https://<workspace>/api/mcp --token <credential>
+```
+
+Every artifact also works standalone: `report.html` is a self-contained dossier, `<company>.bottle/` is a diffable JSONL archive, and the MCP server answers any client.
 
 ## How it works
 
