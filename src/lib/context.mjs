@@ -1,5 +1,6 @@
 // AGENTS.md / CLAUDE.md generator: repo-native company context compiled from memory.
 import { writeFileSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
 import { truncate, escapeHtml } from "./util.mjs";
 
 export function renderContext(store) {
@@ -39,8 +40,9 @@ export function writeContext(store, { file = "AGENTS.md", alsoClaude = true } = 
   writeFileSync(file, content);
   let written = [file];
   if (alsoClaude) {
-    writeFileSync("CLAUDE.md", content);
-    written.push("CLAUDE.md");
+    const claude = join(dirname(resolve(file)), "CLAUDE.md");
+    writeFileSync(claude, content);
+    written.push(claude);
   }
   return { written, content };
 }

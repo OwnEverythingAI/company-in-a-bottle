@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// A deterministic OpenAI-compatible mock server for tests and offline demos.
+// A deterministic OpenAI-compatible mock model server for tests and offline demos
+// (used by `bottle demo` and the test suite; never used for real compiles).
 // It "extracts" from the fixture's structural conventions (## Decision:, Q:/A:,
 // Customer:) so the full pipeline can run end-to-end with no API key.
 import { createServer } from "node:http";
@@ -155,7 +156,45 @@ function decide(system, userText) {
     }
     return { projects };
   }
+  if (/You are the staff agent/i.test(system)) {
+    return staffDecision(userText);
+  }
   return { entries: [] };
+}
+
+function staffDecision(userText) {
+  const event = (userText.match(/^EVENT: ([\s\S]*?)\n\nMEMORY:/m) ?? [])[1] ?? userText.slice(0, 200);
+  const memory = userText.split("\n\nMEMORY:")[1] ?? "";
+  const firstId = (memory.match(/\[([a-z0-9_]+)\]/i) ?? [])[1] ?? null;
+  const lower = event.toLowerCase();
+  const external = /(refund|discount|send .*email|confirmation email|delete|charge|cancel)/.test(lower);
+  if (external) {
+    const action = lower.includes("refund") ? "billing.refund.create" : lower.includes("discount") ? "crm.deal.discount" : lower.includes("email") ? "inbox.reply.send" : "records.update";
+    return {
+      outcome: "needs_approval",
+      response: "This is an external-effect action, so I paused it for a human decision instead of executing it.",
+      citations: [],
+      approval: { action, payload: event.slice(0, 200) },
+      missing: null,
+    };
+  }
+  const faqish = /(how do i|what is|reset my api key|refund policy|support work|sla)/.test(lower);
+  if (faqish && firstId) {
+    return {
+      outcome: "answered",
+      response: "Answered from compiled memory (cited).",
+      citations: [firstId],
+      approval: null,
+      missing: null,
+    };
+  }
+  return {
+    outcome: "gap",
+    response: "No playbook or fact covers this. I would have to guess, so I stopped.",
+    citations: [],
+    approval: null,
+    missing: event.slice(0, 160),
+  };
 }
 
 export function startMockLLM({ port = 0 } = {}) {
@@ -185,7 +224,7 @@ export function startMockLLM({ port = 0 } = {}) {
   });
 }
 
-if (process.argv[1]?.endsWith("mock-llm.mjs")) {
+if (process.argv[1]?.endsWith("mock.mjs")) {
   const port = Number(process.argv[2] ?? 0);
   startMockLLM({ port }).then((s) => {
     process.stderr.write(`mock llm on http://127.0.0.1:${s.address().port}/v1\n`);

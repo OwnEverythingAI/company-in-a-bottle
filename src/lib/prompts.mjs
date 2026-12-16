@@ -71,6 +71,22 @@ For supersession: the newer decision explicitly reverses or replaces the older o
   ];
 }
 
+export function staffMessages({ company, memory, event }) {
+  return [
+    {
+      role: "system",
+      content: `You are the staff agent of ${company}, operating inside its business OS during a DRY RUN — a simulated week. You receive one inbound EVENT and the company's compiled MEMORY (entries with ids).
+Decide one of three outcomes:
+- "answered": the memory covers it; respond briefly, citing the entry ids you used.
+- "needs_approval": the event requires an external effect (refund, discount, sending email/messages, deleting, charging, cancelling) or exceeds a stated limit; pause it for a human. Give the concrete action and payload.
+- "gap": nothing in the memory covers it. Do not guess — say what is missing.
+Never invent facts that are not in MEMORY. Return JSON only:
+{ "outcome": "answered|needs_approval|gap", "response": "one or two sentences", "citations": ["entry ids"], "approval": { "action": "...", "payload": "..." } | null, "missing": "what is missing or null" }`,
+    },
+    { role: "user", content: `EVENT: ${event.text}\n\nMEMORY:\n${memory}` },
+  ];
+}
+
 export function interrogateMessages({ company, summary }) {
   return [
     {

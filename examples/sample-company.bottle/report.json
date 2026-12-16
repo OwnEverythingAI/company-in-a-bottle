@@ -1,0 +1,135 @@
+{
+  "questions": [
+    {
+      "area": "support",
+      "question": "What is the escalation path for a Sev-1 incident?"
+    },
+    {
+      "area": "pricing",
+      "question": "Can Enterprise discounts exceed 15 percent?"
+    },
+    {
+      "area": "operations",
+      "question": "Who owns the EU dedicated region capacity planning?"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "contradiction",
+      "verdict": "contradiction",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_07b91808",
+      "b": "ent_9fba0ed7"
+    },
+    {
+      "kind": "supersession",
+      "verdict": "supersession",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_fc24cbfd",
+      "b": "ent_0110a994"
+    },
+    {
+      "kind": "supersession",
+      "verdict": "supersession",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_fc24cbfd",
+      "b": "ent_b08aed29"
+    },
+    {
+      "kind": "supersession",
+      "verdict": "supersession",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_fc24cbfd",
+      "b": "ent_1f2af7e0"
+    },
+    {
+      "kind": "supersession",
+      "verdict": "supersession",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_0110a994",
+      "b": "ent_b08aed29"
+    },
+    {
+      "kind": "supersession",
+      "verdict": "supersession",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_0110a994",
+      "b": "ent_1f2af7e0"
+    },
+    {
+      "kind": "supersession",
+      "verdict": "supersession",
+      "reasoning": "Test fixture pair is a known conflict.",
+      "a": "ent_b08aed29",
+      "b": "ent_1f2af7e0"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ent_fc24cbfd",
+      "kind": "decision",
+      "title": "Launch a self-serve free tier",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_0110a994",
+      "kind": "decision",
+      "title": "Discontinue on-prem installations",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_b08aed29",
+      "kind": "decision",
+      "title": "Offer on-prem installations for enterprise customers",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_1f2af7e0",
+      "kind": "decision",
+      "title": "Raise Team plan price from EUR 390 to EUR 490",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_0ce12583",
+      "kind": "fact",
+      "title": "The free tier includes 10,000 compute-credits per month",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_7d7e708c",
+      "kind": "fact",
+      "title": "Paid plans start at EUR 490 per month for the Team plan",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_a3b259c7",
+      "kind": "fact",
+      "title": "Team plan SLA credit percentage is unpublished",
+      "badge": "gap"
+    },
+    {
+      "id": "ent_7fc18747",
+      "kind": "fact",
+      "title": "Acme Grid pricing has three tiers: Free, Team, and Enterprise",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_07b91808",
+      "kind": "fact",
+      "title": "Acme Grid was founded in 2019",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_9fba0ed7",
+      "kind": "fact",
+      "title": "Acme Grid is headquartered in Rotterdam",
+      "badge": "cited"
+    },
+    {
+      "id": "ent_ce3969ed",
+      "kind": "fact",
+      "title": "Annual billing carries a 15 percent discount",
+      "badge": "cited"
+    }
+  ]
+}

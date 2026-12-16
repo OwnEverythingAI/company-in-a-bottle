@@ -1,0 +1,37 @@
+{
+  "format": "company-in-a-bottle/bundle@0.1",
+  "tool": "company-in-a-bottle",
+  "version": "0.1.0",
+  "company": "Sample Company",
+  "target": "/Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company",
+  "shape": "saas",
+  "self": true,
+  "createdAt": "2026-12-16T04:04:30.195Z",
+  "counts": {
+    "entries": 11,
+    "byKind": {
+      "decision": 4,
+      "fact": 7
+    },
+    "byBadge": {
+      "cited": 10,
+      "gap": 1
+    },
+    "questions": 3,
+    "checks": 7,
+    "dryrun": {
+      "events": 13,
+      "answered": 5,
+      "approvals": 5,
+      "gaps": 3
+    }
+  },
+  "model": {
+    "id": "mock-model (offline demo — deterministic fixture extractor)",
+    "calls": 6,
+    "tokens": 14874,
+    "durationMs": 112
+  },
+  "schema": "schemas/memory-entry.schema.json (frozen snapshot of OwnEverything CreateMemoryEntry)",
+  "license": "Apache-2.0"
+}

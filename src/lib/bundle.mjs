@@ -1,5 +1,5 @@
 // .bottle archive writer: a portable, git-friendly, diffable directory.
-import { writeFileSync, copyFileSync } from "node:fs";
+import { writeFileSync, copyFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { nowIso, slugify, mkdirp } from "./util.mjs";
 import { toOwnEverythingCreate } from "./schema.mjs";
@@ -76,6 +76,17 @@ export function writeBundle(store, outDir, { reportHtmlPath } = {}) {
   writeFileSync(join(dir, "report.json"), JSON.stringify(reportJson, null, 2) + "\n");
 
   if (reportHtmlPath) copyFileSync(reportHtmlPath, join(dir, "report.html"));
+
+  // Include dry-run outputs when present next to the report.
+  const dryrunJson = join(outDir, "dryrun.json");
+  const dryrunHtml = join(outDir, "dryrun.html");
+  if (existsSync(dryrunJson)) {
+    copyFileSync(dryrunJson, join(dir, "dryrun.json"));
+    const dr = JSON.parse(readFileSync(dryrunJson, "utf8"));
+    manifest.counts.dryrun = dr.stats;
+    writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+    if (existsSync(dryrunHtml)) copyFileSync(dryrunHtml, join(dir, "dryrun.html"));
+  }
 
   return { dir, manifest };
 }

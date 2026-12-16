@@ -16,6 +16,8 @@ import { reviewServer } from "./lib/review.mjs";
 import { serveStdio } from "./lib/serve.mjs";
 import { pour, pourPlan } from "./lib/pour.mjs";
 import { writeContext } from "./lib/context.mjs";
+import { dryrun, renderDryrunHtml } from "./lib/dryrun.mjs";
+import { startMockLLM } from "./lib/mock.mjs";
 import { installSkill } from "./lib/install-skill.mjs";
 import { slugify, UserError } from "./lib/util.mjs";
 
@@ -32,6 +34,8 @@ USAGE
   bottle reject <id>...                 Reject entries from the CLI
   bottle interrogate                    The 40 questions your docs don't answer + coverage
   bottle seeds                          Derive CRM / Support / Docs / Projects seed records
+  bottle dryrun                         Simulate a week of operations at 100× speed (postmortem report)
+  bottle demo                           Run the whole pipeline on the bundled sample with a mock model (no key needed)
   bottle report                         Write report.html (self-contained dossier)
   bottle bundle                         Write <company>.bottle archive
   bottle serve                          Serve the compiled memory over MCP (stdio)
@@ -111,7 +115,7 @@ export async function main(argv = process.argv.slice(2)) {
   const log = (m) => console.error?.(m) ?? process.stderr.write(m + "\n");
   const errLog = (m) => process.stderr.write(m + "\n");
 
-  const KNOWN = ["crawl", "chunks", "ingest", "check", "review", "accept", "reject", "interrogate", "seeds", "report", "bundle", "serve", "context", "pour", "install-skill", "stats"];
+  const KNOWN = ["crawl", "chunks", "ingest", "check", "review", "accept", "reject", "interrogate", "seeds", "dryrun", "demo", "report", "bundle", "serve", "context", "pour", "install-skill", "stats"];
 
   if (!KNOWN.includes(command)) {
     return compileFlow(positionals, opts, { workDir, outDir, dbPath, openStore, makeLLM, errLog });
@@ -215,6 +219,20 @@ export async function main(argv = process.argv.slice(2)) {
       store.close();
       return;
     }
+    case "dryrun": {
+      const store = openStore();
+      const llm = makeLLM();
+      if (!llm.available()) throw new UserError("dryrun needs an API key or --endpoint (or run `bottle demo` for the offline mock)");
+      const report = await dryrun(llm, store, { log: errLog });
+      writeFileSync(join(outDir, "dryrun.json"), JSON.stringify(report, null, 2) + "\n");
+      writeFileSync(join(outDir, "dryrun.html"), renderDryrunHtml(report, { self: store.getMeta("self") === "1" }));
+      errLog(`wrote ${join(outDir, "dryrun.html")} and dryrun.json`);
+      store.close();
+      return;
+    }
+    case "demo": {
+      return runDemo(opts, { outDir, errLog });
+    }
     case "report": {
       const store = openStore();
       const file = join(outDir, "report.html");
@@ -249,7 +267,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
     case "pour": {
       const store = openStore();
-      const url = opts.url ?? process.env.OWNEVERYTHING_MCP_URL;
+      const url = opts.url ?? process.env.OWNEVERYTHING_MCP_URL ?? "http://127.0.0.1:4174/api/mcp";
       const token = opts.token ?? process.env.OWNEVERYTHING_TOKEN;
       if (opts["dry-run"]) {
         const plan = pourPlan(store);
@@ -258,8 +276,16 @@ export async function main(argv = process.argv.slice(2)) {
         store.close();
         return;
       }
-      const summary = await pour(store, { url, token, log: errLog });
-      errLog(`poured: ${summary.poured} entries, ${summary.pendingApproval} queued for approval, ${summary.failed} failed${summary.crmPoured ? `, ${summary.crmPoured} CRM companies` : ""}`);
+      try {
+        const summary = await pour(store, { url, token, log: errLog });
+        errLog(`poured: ${summary.poured} entries, ${summary.pendingApproval} queued for approval, ${summary.failed} failed${summary.crmPoured ? `, ${summary.crmPoured} CRM companies` : ""}`);
+      } catch (err) {
+        errLog(`pour failed: ${err.message}`);
+        errLog(`\nNo OwnEverything workspace at ${url}? Start one of these, then re-run:\n  • containers:  docker compose up -d   (see https://github.com/OwnEverythingAI/owneverything)\n  • desktop app: open OwnEverything Desktop (Local Postgres mode)\n  • hosted:      one-click Render deploy, then use https://<your-host>/api/mcp\nThen issue an agent credential (workspace.agentCredential.issue) and pass --token oe_agent_...`);
+        store.close();
+        process.exitCode = 1;
+        return;
+      }
       store.close();
       return;
     }
@@ -279,6 +305,55 @@ export async function main(argv = process.argv.slice(2)) {
       store.close();
       return;
     }
+  }
+}
+
+async function runDemo(opts, { outDir, errLog }) {
+  const { fileURLToPath } = await import("node:url");
+  const { dirname } = await import("node:path");
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const fixture = join(root, "fixtures", "sample-company");
+  const demoDir = resolve(opts.out ?? join(process.cwd(), "demo-output"));
+  const mock = await startMockLLM();
+  const llm = new LLM({
+    endpoint: `http://127.0.0.1:${mock.address().port}/v1`,
+    apiKey: "demo",
+    model: "mock-model (offline demo — deterministic fixture extractor)",
+  });
+  const store = new Store(storePathFor(demoDir));
+  try {
+    errLog("🫙 demo: running the full pipeline on fixtures/sample-company with the bundled mock model (no API key needed)");
+    setCompanyMeta(store, fixture, true);
+    store.setMeta("model", llm.model);
+    const started = Date.now();
+    const crawled = await crawl(fixture, store, { log: () => {} });
+    errLog(`  1. crawled ${crawled.pages} sources → ${crawled.chunks} chunks (PII scrubbed)`);
+    const shape = await classifyShape(llm, store);
+    errLog(`  2. shape: ${shape.shape}`);
+    const ext = await extractChunks(llm, store, { log: () => {} });
+    errLog(`  3. extracted ${ext.extracted} entries (${ext.rejected} rejected)`);
+    const cand = findCandidates(store);
+    const adj = await adjudicate(llm, store, { log: () => {} });
+    errLog(`  4. checks: ${cand.added} candidate pairs → ${adj.confirmed} confirmed conflicts`);
+    for (const e of store.entries({ status: "proposed" })) store.setEntryStatus(e.id, "accepted");
+    const inter = await interrogate(llm, store, { log: () => {} });
+    errLog(`  5. interrogate: ${inter.questions.length} open questions, coverage ${inter.coverage.percent}%`);
+    const seeds = await generateSeeds(llm, store, { log: () => {} });
+    errLog(`  6. seeds: crm=${seeds.crm} support=${seeds.support} projects=${seeds.projects} docs=${seeds.docs}`);
+    const dr = await dryrun(llm, store, { log: () => {} });
+    errLog(`  7. dry run: ${dr.stats.events} events over ${dr.simulatedDays} simulated days in ${(dr.wallClockMs / 1000).toFixed(1)}s — ${dr.stats.answered} answered, ${dr.stats.approvals} approvals, ${dr.stats.gaps} gaps`);
+    store.setMeta("durationMs", String(Date.now() - started));
+    const reportPath = join(demoDir, "report.html");
+    writeFileSync(reportPath, renderReport(store));
+    writeFileSync(join(demoDir, "dryrun.json"), JSON.stringify(dr, null, 2) + "\n");
+    writeFileSync(join(demoDir, "dryrun.html"), renderDryrunHtml(dr, { self: true }));
+    const { dir } = writeBundle(store, demoDir, { reportHtmlPath: reportPath });
+    writeContext(store, { file: join(demoDir, "AGENTS.md") });
+    errLog(`\n  wrote: ${reportPath}\n         ${join(demoDir, "dryrun.html")}\n         ${dir}/\n         ${join(demoDir, "AGENTS.md")}`);
+    errLog(`\n  next: bottle serve --dir ${demoDir}   |   bottle review --dir ${demoDir}`);
+  } finally {
+    store.close();
+    mock.close();
   }
 }
 

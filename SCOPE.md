@@ -33,9 +33,9 @@ Both drivers share one core, one schema, one `.bottle` format, one set of guardr
 | **1** | **Compile** | Footprint → cited, contradiction-checked Business Memory (`fact`/`decision`/`playbook`/`learning`); queryable over local MCP | **Shipped** — Wed demo |
 | **2** | **Interrogate** | The tool becomes the new hire and asks the 40 questions the docs don't answer; answers become memory entries; coverage score | **Shipped** — Thu |
 | **3** | **Bottle / pour** | Whole-workspace bootstrapper: memory + CRM + Support + Docs + Projects + Starter Pack + pre-seeded Approvals Inbox + Bottle Report; `bottle pour` into a real OwnEverything workspace — and `pour` orchestrates the OE spin-up (docker/desktop/Render) so it's still one command | **Core shipped** (pour via MCP; docker/desktop orchestration post-event) — Fri |
-| **4** | **Dry-run** | Simulate a week of operations at 100× speed against the compiled memory; humans are the approval bottleneck; postmortem report of gaps | Sat (stretch) |
+| **4** | **Dry-run** | Simulate a week of operations at 100× speed against the compiled memory; humans are the approval bottleneck; postmortem report of gaps | **Shipped** (stretch, done) |
 
-If time collapses, Acts 1–2 + `pour` stand alone as a complete, differentiated entry. **Friday go/no-go gate:** dry-run never jeopardizes docs, video, or submission.
+If time collapses, Acts 1–2 + `pour` stand alone as a complete, differentiated entry. All four acts are implemented as of Dec 15, 2026 (see CHANGELOG.md).
 
 ## 3. Why this wins the rubric
 
@@ -131,10 +131,10 @@ Non-negotiable design constraints. (Not legal advice; counsel before commerciali
 | Day | Milestone |
 |---|---|
 | **Tue night** | Repo + README (positioning + legal framing) + ACCESS.md + SKILL.md + this scope; ask Fireworks in the 8 PM stream for demo-target blessing; claim Nexus Pro pass |
-| **Wed** | Crawler + extraction fan-out + review queue → **7 PM Discord demo: compile a live URL → cited memory → MCP query**; 10 AM Booster post |
-| **Thu** | Checker passes (contradiction/supersession), Interrogation mode, coverage score; Booster post #2 |
-| **Fri** | Bottle: CRM/Support/Docs seeders + Starter Pack + Bottle Report + `bottle pour` into local OE; showcase; **go/no-go gate for dry-run** |
-| **Sat** | Dry-run v0 (1 persona type, ~20 events, postmortem) if the gate passed; else polish |
+| **Wed** | Real-key run + prompt tuning; **7 PM Discord demo: compile a live URL → cited memory → MCP query**; 10 AM Booster post |
+| **Thu** | Interrogation live run; Booster post #2 |
+| **Fri** | Pour into a live OwnEverything workspace; showcase |
+| **Sat** | Dry-run live run; polish |
 | **Sun** | Demo video (own voice + required *"My favorite feature about Fireworks Nexus is…"* line), redacted Nexus Analytics/Savings screenshots from the registered account, docs, submit before Mon 07:59 UTC |
 
 ## 11. Buildathon compliance checklist

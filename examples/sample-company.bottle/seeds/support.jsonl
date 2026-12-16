@@ -1,0 +1,3 @@
+{"question":"How do I reset my API key?","answer":"Open the workspace settings, choose API keys, and rotate the key. Old keys stop working immediately.","sourceRef":"file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md"}
+{"question":"What is the refund policy?","answer":"Annual plans can be refunded pro rata within 30 days of purchase. Monthly plans are not refunded.","sourceRef":"file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md"}
+{"question":"How does support work?","answer":"Support is available by email on weekdays. Enterprise plans include a named solutions engineer.","sourceRef":"file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md"}

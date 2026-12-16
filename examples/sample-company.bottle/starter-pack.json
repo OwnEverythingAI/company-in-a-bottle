@@ -1,0 +1,37 @@
+{
+  "format": "company-in-a-bottle/starter-pack@0.1",
+  "shape": "saas",
+  "enabledApps": [
+    "crm",
+    "support",
+    "documents",
+    "memory",
+    "projects",
+    "agents",
+    "automations"
+  ],
+  "workflowDefaults": {
+    "externalEffectApproval": "always",
+    "internalWriteApproval": "on-risk"
+  },
+  "agentRoleTemplates": [
+    {
+      "name": "inbound-triage",
+      "description": "Triage new support tickets against FAQ playbooks; draft replies, pause external sends for approval.",
+      "tools": [
+        "support.ticket.*",
+        "memory.entry.search"
+      ]
+    },
+    {
+      "name": "onboarding-guide",
+      "description": "Guide new customers through onboarding using compiled playbooks.",
+      "tools": [
+        "crm.company.*",
+        "memory.entry.search",
+        "support.ticket.create"
+      ]
+    }
+  ],
+  "note": "Generated from a public footprint. Every app is enabled for review; agents are drafted disabled and must be enabled by a human in the Approvals Inbox."
+}

@@ -7,7 +7,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 
-import { startMockLLM } from "./mock-llm.mjs";
+import { startMockLLM } from "../src/lib/mock.mjs";
 import { Store } from "../src/lib/store.mjs";
 import { crawl } from "../src/lib/crawl.mjs";
 import { LLM } from "../src/lib/llm.mjs";
@@ -19,6 +19,7 @@ import { renderReport } from "../src/lib/report.mjs";
 import { writeBundle } from "../src/lib/bundle.mjs";
 import { renderContext } from "../src/lib/context.mjs";
 import { pour, pourPlan } from "../src/lib/pour.mjs";
+import { dryrun, renderDryrunHtml, buildWeek } from "../src/lib/dryrun.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
@@ -145,7 +146,22 @@ test("end-to-end: fixture folder → cited memory → checks → report → bund
     assert.equal(seeds.support, 3);
     assert.ok(seeds.projects >= 1);
 
-    // 8. Report
+    // 8. Dry run (Act 4)
+    const week = buildWeek(store);
+    assert.ok(week.length >= 10, `week events=${week.length}`);
+    const dr = await dryrun(llm, store, {});
+    assert.equal(dr.stats.events, week.length);
+    assert.ok(dr.stats.answered > 0, "some events answered from memory");
+    assert.ok(dr.stats.approvals > 0, "external effects must pause for approval");
+    assert.ok(dr.stats.gaps > 0, "uncovered questions must surface as gaps");
+    assert.ok(dr.approvals.every((a) => a.action && a.payload !== undefined));
+    const drHtml = renderDryrunHtml(dr, { self: true });
+    assert.ok(drHtml.includes("Dry Run"));
+    assert.ok(drHtml.includes("Approvals — the human bottleneck"));
+    writeFileSync(join(tmp, "dryrun.json"), JSON.stringify(dr));
+    writeFileSync(join(tmp, "dryrun.html"), drHtml);
+
+    // 9. Report
     const html = renderReport(store);
     assert.ok(html.includes("Acme Grid"));
     assert.ok(html.includes("Decision timeline"));
@@ -155,13 +171,16 @@ test("end-to-end: fixture folder → cited memory → checks → report → bund
     assert.ok(renderReport(store).includes("UNOFFICIAL MIRROR"), "third-party bottle is watermarked");
     store.setMeta("self", "1");
 
-    // 9. Bundle
+    // 10. Bundle
     const reportPath = join(tmp, "report.html");
     writeFileSync(reportPath, renderReport(store));
     const { dir, manifest } = writeBundle(store, tmp, { reportHtmlPath: reportPath });
     assert.ok(existsSync(join(dir, "manifest.json")));
     assert.equal(manifest.counts.entries, store.entries({ status: "accepted" }).length);
     assert.equal(manifest.shape, "saas");
+    assert.equal(manifest.counts.dryrun.events, week.length);
+    assert.ok(existsSync(join(dir, "dryrun.json")));
+    assert.ok(existsSync(join(dir, "dryrun.html")));
     const memLines = readFileSync(join(dir, "memory.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
     assert.equal(memLines.length, manifest.counts.entries);
     for (const m of memLines) {

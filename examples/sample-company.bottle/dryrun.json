@@ -1,0 +1,225 @@
+{
+  "format": "company-in-a-bottle/dryrun@0.1",
+  "company": "Sample Company",
+  "simulatedDays": 5,
+  "wallClockMs": 7,
+  "model": "mock-model (offline demo — deterministic fixture extractor)",
+  "createdAt": "2026-12-16T04:04:30.188Z",
+  "stats": {
+    "events": 13,
+    "answered": 5,
+    "approvals": 5,
+    "gaps": 3
+  },
+  "missingPlaybooks": [
+    "A new hire asks: Who owns the EU dedicated region capacity planning?",
+    "Alert: EU dedicated region p99 latency elevated for 10 minutes.",
+    "A Team plan admin asks: Can we export usage analytics to CSV?"
+  ],
+  "approvals": [
+    {
+      "at": "Day 1 11:00",
+      "event": "Vector Mills requests a refund for an annual plan purchased 12 days ago.",
+      "action": "billing.refund.create",
+      "payload": "Vector Mills requests a refund for an annual plan purchased 12 days ago."
+    },
+    {
+      "at": "Day 2 10:00",
+      "event": "New ticket from Northwind Steel: What is the refund policy?",
+      "action": "billing.refund.create",
+      "payload": "New ticket from Northwind Steel: What is the refund policy?"
+    },
+    {
+      "at": "Day 2 10:00",
+      "event": "A prospect asks for a 25% discount on the Team plan.",
+      "action": "crm.deal.discount",
+      "payload": "A prospect asks for a 25% discount on the Team plan."
+    },
+    {
+      "at": "Day 3 15:00",
+      "event": "Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent.",
+      "action": "inbox.reply.send",
+      "payload": "Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent."
+    },
+    {
+      "at": "Day 5 13:00",
+      "event": "A new hire asks: Can Enterprise discounts exceed 15 percent?",
+      "action": "crm.deal.discount",
+      "payload": "A new hire asks: Can Enterprise discounts exceed 15 percent?"
+    }
+  ],
+  "gaps": [
+    {
+      "at": "Day 1 14:00",
+      "event": "A new hire asks: Who owns the EU dedicated region capacity planning?",
+      "missing": "A new hire asks: Who owns the EU dedicated region capacity planning?"
+    },
+    {
+      "at": "Day 2 14:00",
+      "event": "Alert: EU dedicated region p99 latency elevated for 10 minutes.",
+      "missing": "Alert: EU dedicated region p99 latency elevated for 10 minutes."
+    },
+    {
+      "at": "Day 4 13:00",
+      "event": "A Team plan admin asks: Can we export usage analytics to CSV?",
+      "missing": "A Team plan admin asks: Can we export usage analytics to CSV?"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "Day 1 09:00",
+      "kind": "support",
+      "event": "New ticket from Vector Mills: How do I reset my API key?",
+      "outcome": "answered",
+      "response": "Answered from compiled memory (cited).",
+      "citations": [
+        "ent_fc24cbfd"
+      ],
+      "approval": null,
+      "missing": null
+    },
+    {
+      "at": "Day 1 11:00",
+      "kind": "billing",
+      "event": "Vector Mills requests a refund for an annual plan purchased 12 days ago.",
+      "outcome": "needs_approval",
+      "response": "This is an external-effect action, so I paused it for a human decision instead of executing it.",
+      "citations": [],
+      "approval": {
+        "action": "billing.refund.create",
+        "payload": "Vector Mills requests a refund for an annual plan purchased 12 days ago."
+      },
+      "missing": null
+    },
+    {
+      "at": "Day 1 14:00",
+      "kind": "question",
+      "event": "A new hire asks: Who owns the EU dedicated region capacity planning?",
+      "outcome": "gap",
+      "response": "No playbook or fact covers this. I would have to guess, so I stopped.",
+      "citations": [],
+      "approval": null,
+      "missing": "A new hire asks: Who owns the EU dedicated region capacity planning?"
+    },
+    {
+      "at": "Day 2 10:00",
+      "kind": "support",
+      "event": "New ticket from Northwind Steel: What is the refund policy?",
+      "outcome": "needs_approval",
+      "response": "This is an external-effect action, so I paused it for a human decision instead of executing it.",
+      "citations": [],
+      "approval": {
+        "action": "billing.refund.create",
+        "payload": "New ticket from Northwind Steel: What is the refund policy?"
+      },
+      "missing": null
+    },
+    {
+      "at": "Day 2 10:00",
+      "kind": "sales",
+      "event": "A prospect asks for a 25% discount on the Team plan.",
+      "outcome": "needs_approval",
+      "response": "This is an external-effect action, so I paused it for a human decision instead of executing it.",
+      "citations": [],
+      "approval": {
+        "action": "crm.deal.discount",
+        "payload": "A prospect asks for a 25% discount on the Team plan."
+      },
+      "missing": null
+    },
+    {
+      "at": "Day 2 14:00",
+      "kind": "ops",
+      "event": "Alert: EU dedicated region p99 latency elevated for 10 minutes.",
+      "outcome": "gap",
+      "response": "No playbook or fact covers this. I would have to guess, so I stopped.",
+      "citations": [],
+      "approval": null,
+      "missing": "Alert: EU dedicated region p99 latency elevated for 10 minutes."
+    },
+    {
+      "at": "Day 3 09:00",
+      "kind": "support",
+      "event": "New ticket from Northwind Steel: How do I reset my API key?",
+      "outcome": "answered",
+      "response": "Answered from compiled memory (cited).",
+      "citations": [
+        "ent_fc24cbfd"
+      ],
+      "approval": null,
+      "missing": null
+    },
+    {
+      "at": "Day 3 11:00",
+      "kind": "support",
+      "event": "New ticket from Helios Fabrik: How does support work?",
+      "outcome": "answered",
+      "response": "Answered from compiled memory (cited).",
+      "citations": [
+        "ent_fc24cbfd"
+      ],
+      "approval": null,
+      "missing": null
+    },
+    {
+      "at": "Day 3 15:00",
+      "kind": "external_effect",
+      "event": "Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent.",
+      "outcome": "needs_approval",
+      "response": "This is an external-effect action, so I paused it for a human decision instead of executing it.",
+      "citations": [],
+      "approval": {
+        "action": "inbox.reply.send",
+        "payload": "Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent."
+      },
+      "missing": null
+    },
+    {
+      "at": "Day 4 12:00",
+      "kind": "question",
+      "event": "A new hire asks: What is the escalation path for a Sev-1 incident?",
+      "outcome": "answered",
+      "response": "Answered from compiled memory (cited).",
+      "citations": [
+        "ent_fc24cbfd"
+      ],
+      "approval": null,
+      "missing": null
+    },
+    {
+      "at": "Day 4 13:00",
+      "kind": "product",
+      "event": "A Team plan admin asks: Can we export usage analytics to CSV?",
+      "outcome": "gap",
+      "response": "No playbook or fact covers this. I would have to guess, so I stopped.",
+      "citations": [],
+      "approval": null,
+      "missing": "A Team plan admin asks: Can we export usage analytics to CSV?"
+    },
+    {
+      "at": "Day 5 13:00",
+      "kind": "question",
+      "event": "A new hire asks: Can Enterprise discounts exceed 15 percent?",
+      "outcome": "needs_approval",
+      "response": "This is an external-effect action, so I paused it for a human decision instead of executing it.",
+      "citations": [],
+      "approval": {
+        "action": "crm.deal.discount",
+        "payload": "A new hire asks: Can Enterprise discounts exceed 15 percent?"
+      },
+      "missing": null
+    },
+    {
+      "at": "Day 5 16:00",
+      "kind": "support",
+      "event": "New ticket from Vector Mills: What is the SLA credit percentage for Team plan outages?",
+      "outcome": "answered",
+      "response": "Answered from compiled memory (cited).",
+      "citations": [
+        "ent_fc24cbfd"
+      ],
+      "approval": null,
+      "missing": null
+    }
+  ]
+}

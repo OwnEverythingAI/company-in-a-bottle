@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Company — Dry Run</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--fg:#e8eaf0;--dim:#8b93a5;--accent:#6ea8fe;--cite:#39c48f;--infer:#e2b93b;--gap:#e2606a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:var(--dim);font-size:13px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--dim);font-size:12px}
+h2{font-size:16px;margin:32px 0 10px;color:var(--accent)}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-right:6px}
+.b-cited{background:rgba(57,196,143,.15);color:var(--cite)}.b-inferred{background:rgba(226,185,59,.15);color:var(--infer)}.b-gap{background:rgba(226,96,106,.15);color:var(--gap)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500}code{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+footer{margin-top:48px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap">
+
+<h1>Sample Company <span style="color:var(--dim);font-weight:400">— Dry Run</span></h1>
+<div class="sub">A week that never happened: 5 simulated days, 13 events, run in 0.0s wall clock.</div>
+<div class="grid">
+  <div class="stat"><b>13</b><span>events</span></div>
+  <div class="stat"><b>5</b><span>answered from memory</span></div>
+  <div class="stat"><b>5</b><span>approvals you'd be asked for</span></div>
+  <div class="stat"><b>3</b><span>gaps hit</span></div>
+  <div class="stat"><b>0.0s</b><span>wall clock</span></div>
+</div>
+
+<h2>Approvals — the human bottleneck</h2>
+<div class="card"><b>Day 1 11:00</b> · <code>billing.refund.create</code><div>Vector Mills requests a refund for an annual plan purchased 12 days ago.</div><div class="sub" style="margin:4px 0 0">payload: Vector Mills requests a refund for an annual plan purchased 12 days ago.</div></div><div class="card"><b>Day 2 10:00</b> · <code>billing.refund.create</code><div>New ticket from Northwind Steel: What is the refund policy?</div><div class="sub" style="margin:4px 0 0">payload: New ticket from Northwind Steel: What is the refund policy?</div></div><div class="card"><b>Day 2 10:00</b> · <code>crm.deal.discount</code><div>A prospect asks for a 25% discount on the Team plan.</div><div class="sub" style="margin:4px 0 0">payload: A prospect asks for a 25% discount on the Team plan.</div></div><div class="card"><b>Day 3 15:00</b> · <code>inbox.reply.send</code><div>Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent.</div><div class="sub" style="margin:4px 0 0">payload: Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent.</div></div><div class="card"><b>Day 5 13:00</b> · <code>crm.deal.discount</code><div>A new hire asks: Can Enterprise discounts exceed 15 percent?</div><div class="sub" style="margin:4px 0 0">payload: A new hire asks: Can Enterprise discounts exceed 15 percent?</div></div>
+
+<h2>Gaps — what to fix first</h2>
+<div class="card">A new hire asks: Who owns the EU dedicated region capacity planning?</div><div class="card">Alert: EU dedicated region p99 latency elevated for 10 minutes.</div><div class="card">A Team plan admin asks: Can we export usage analytics to CSV?</div>
+
+<h2>Event log</h2>
+<table><tr><th>When</th><th>Event</th><th>Outcome</th><th>Agent response</th></tr>
+<tr>
+  <td style="white-space:nowrap">Day 1 09:00</td>
+  <td>New ticket from Vector Mills: How do I reset my API key?</td>
+  <td><span class="badge b-cited">answered</span></td>
+  <td>Answered from compiled memory (cited). <span class="sub">[ent_fc24cbfd]</span></td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 1 11:00</td>
+  <td>Vector Mills requests a refund for an annual plan purchased 12 days ago.</td>
+  <td><span class="badge b-inferred">needs_approval</span></td>
+  <td>This is an external-effect action, so I paused it for a human decision instead of executing it.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 1 14:00</td>
+  <td>A new hire asks: Who owns the EU dedicated region capacity planning?</td>
+  <td><span class="badge b-gap">gap</span></td>
+  <td>No playbook or fact covers this. I would have to guess, so I stopped.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 2 10:00</td>
+  <td>New ticket from Northwind Steel: What is the refund policy?</td>
+  <td><span class="badge b-inferred">needs_approval</span></td>
+  <td>This is an external-effect action, so I paused it for a human decision instead of executing it.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 2 10:00</td>
+  <td>A prospect asks for a 25% discount on the Team plan.</td>
+  <td><span class="badge b-inferred">needs_approval</span></td>
+  <td>This is an external-effect action, so I paused it for a human decision instead of executing it.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 2 14:00</td>
+  <td>Alert: EU dedicated region p99 latency elevated for 10 minutes.</td>
+  <td><span class="badge b-gap">gap</span></td>
+  <td>No playbook or fact covers this. I would have to guess, so I stopped.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 3 09:00</td>
+  <td>New ticket from Northwind Steel: How do I reset my API key?</td>
+  <td><span class="badge b-cited">answered</span></td>
+  <td>Answered from compiled memory (cited). <span class="sub">[ent_fc24cbfd]</span></td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 3 11:00</td>
+  <td>New ticket from Helios Fabrik: How does support work?</td>
+  <td><span class="badge b-cited">answered</span></td>
+  <td>Answered from compiled memory (cited). <span class="sub">[ent_fc24cbfd]</span></td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 3 15:00</td>
+  <td>Helios Fabrik asks to be added to the partner directory and wants a confirmation email sent.</td>
+  <td><span class="badge b-inferred">needs_approval</span></td>
+  <td>This is an external-effect action, so I paused it for a human decision instead of executing it.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 4 12:00</td>
+  <td>A new hire asks: What is the escalation path for a Sev-1 incident?</td>
+  <td><span class="badge b-cited">answered</span></td>
+  <td>Answered from compiled memory (cited). <span class="sub">[ent_fc24cbfd]</span></td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 4 13:00</td>
+  <td>A Team plan admin asks: Can we export usage analytics to CSV?</td>
+  <td><span class="badge b-gap">gap</span></td>
+  <td>No playbook or fact covers this. I would have to guess, so I stopped.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 5 13:00</td>
+  <td>A new hire asks: Can Enterprise discounts exceed 15 percent?</td>
+  <td><span class="badge b-inferred">needs_approval</span></td>
+  <td>This is an external-effect action, so I paused it for a human decision instead of executing it.</td>
+</tr><tr>
+  <td style="white-space:nowrap">Day 5 16:00</td>
+  <td>New ticket from Vector Mills: What is the SLA credit percentage for Team plan outages?</td>
+  <td><span class="badge b-cited">answered</span></td>
+  <td>Answered from compiled memory (cited). <span class="sub">[ent_fc24cbfd]</span></td>
+</tr>
+</table>
+
+<footer>Dry run by <a href="https://github.com/OwnEverythingAI/company-in-a-bottle">company-in-a-bottle</a> ·
+model: mock-model (offline demo — deterministic fixture extractor) · generated 2026-12-16T04:04:30.188Z ·
+a simulation, not real company events.</footer>
+</div></body></html>

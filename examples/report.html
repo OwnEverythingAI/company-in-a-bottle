@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Company — Bottle Report</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--fg:#e8eaf0;--dim:#8b93a5;--accent:#6ea8fe;--cite:#39c48f;--infer:#e2b93b;--gap:#e2606a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+.banner{background:#3a1418;border:1px solid #6e2b31;color:#f3c1c6;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:var(--dim);font-size:13px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:20px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--dim);font-size:12px}
+h2{font-size:16px;margin:36px 0 10px;color:var(--accent)}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:1px}
+.b-cited{background:rgba(57,196,143,.15);color:var(--cite)}.b-inferred{background:rgba(226,185,59,.15);color:var(--infer)}.b-gap{background:rgba(226,96,106,.15);color:var(--gap)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}.meta{color:var(--dim);font-size:12px;margin:4px 0 8px}
+.cite{color:var(--dim);font-size:13px;border-left:2px solid var(--line);padding-left:10px;margin-top:8px}
+.cite a{color:var(--cite);text-decoration:none}.cite q{color:#b6bdc9}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair details{margin:0}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:18px}
+.timeline .when{color:var(--dim);font-size:12px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0}
+.q .area{color:var(--accent);font-size:12px}
+footer{margin-top:48px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent)}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<h1>Sample Company <span style="color:var(--dim);font-weight:400">— Bottle Report</span></h1>
+<div class="sub">Compiled 2026-12-16 04:04 UTC ·
+  shape: <b>saas</b> · target: /Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company</div>
+
+<div class="grid">
+  <div class="stat"><b>11</b><span>entries (active)</span></div>
+  <div class="stat"><b>10</b><span>cited</span></div>
+  <div class="stat"><b>0</b><span>inferred</span></div>
+  <div class="stat"><b>3</b><span>open questions</span></div>
+  <div class="stat"><b>77%</b><span>coverage</span></div>
+  <div class="stat"><b>0.1s</b><span>wall clock</span></div>
+</div>
+
+<h2>Decision timeline</h2>
+<div class="timeline">
+    <div style="margin:10px 0">
+      <div class="when">2020-01-01</div>
+      <span class="badge b-cited">cited</span> <b>Offer on-prem installations for enterprise customers</b>
+      <div class="meta">supersedes ent_fc24cbfd, ent_0110a994</div>
+    </div>
+    <div style="margin:10px 0">
+      <div class="when">2022-04-01</div>
+      <span class="badge b-cited">cited</span> <b>Launch a self-serve free tier</b>
+      
+    </div>
+    <div style="margin:10px 0">
+      <div class="when">2023-03-01</div>
+      <span class="badge b-cited">cited</span> <b>Discontinue on-prem installations</b>
+      <div class="meta">supersedes ent_fc24cbfd</div>
+    </div>
+    <div style="margin:10px 0">
+      <div class="when">2024-02-01</div>
+      <span class="badge b-cited">cited</span> <b>Raise Team plan price from EUR 390 to EUR 490</b>
+      <div class="meta">supersedes ent_fc24cbfd, ent_0110a994, ent_b08aed29</div>
+    </div></div>
+
+<h2>Entries</h2>
+<h3 style="color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:24px">Facts (7)</h3>
+    <details><summary><span class="badge b-cited">cited</span>The free tier includes 10,000 compute-credits per month</summary>
+      <div class="meta">workspace · pricing, company</div>
+      <div>The free tier includes 10,000 compute-credits per month.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>The free tier includes 10,000 compute-credits per month.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Paid plans start at EUR 490 per month for the Team plan</summary>
+      <div class="meta">workspace · pricing, company</div>
+      <div>Paid plans start at EUR 490 per month for the Team plan.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Paid plans start at EUR 490 per month for the Team plan.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-gap">gap</span>Team plan SLA credit percentage is unpublished</summary>
+      <div class="meta">workspace · sla</div>
+      <div>The exact SLA credit percentage for Team plan outages has not been published.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>TBD: the exact SLA credit percentage</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Acme Grid pricing has three tiers: Free, Team, and Enterprise</summary>
+      <div class="meta">workspace · pricing, company</div>
+      <div>Acme Grid pricing has three tiers: Free, Team, and Enterprise.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md</a> <q>Acme Grid pricing has three tiers: Free, Team, and Enterprise.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Acme Grid was founded in 2019</summary>
+      <div class="meta">workspace · pricing, company</div>
+      <div>Acme Grid was founded in 2019.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid was founded in 2019.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Acme Grid is headquartered in Rotterdam</summary>
+      <div class="meta">workspace · pricing, company</div>
+      <div>Acme Grid is headquartered in Rotterdam.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid is headquartered in Rotterdam.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Annual billing carries a 15 percent discount</summary>
+      <div class="meta">workspace · pricing, company</div>
+      <div>Annual billing carries a 15 percent discount.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md</a> <q>Annual billing carries a 15 percent discount.</q></div></div>
+    </details>
+<h3 style="color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:24px">Decisions (4)</h3>
+    <details><summary><span class="badge b-cited">cited</span>Launch a self-serve free tier</summary>
+      <div class="meta">workspace · decision</div>
+      <div>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle. The alternative rejected was a sales-only motion.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Discontinue on-prem installations</summary>
+      <div class="meta">workspace · decision</div>
+      <div>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU. The stated rationale was maintenance cost and security patching burden.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md</a> <q>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Offer on-prem installations for enterprise customers</summary>
+      <div class="meta">workspace · decision</div>
+      <div>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account. This was chosen over a pure cloud-only model because European manufacturers required data residency.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account.</q></div></div>
+    </details>
+    <details><summary><span class="badge b-cited">cited</span>Raise Team plan price from EUR 390 to EUR 490</summary>
+      <div class="meta">workspace · decision</div>
+      <div>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits. The alternative considered was introducing a usage-based add-on instead. Acme Grid offers annual billing at a 15 percent discount on all paid plans.</div>
+      <div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md</a> <q>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits.</q></div></div>
+    </details>
+
+
+
+<h2>Contradictions &amp; supersessions</h2>
+<div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">contradiction: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Acme Grid was founded in 2019</summary>
+    <div>Acme Grid was founded in 2019.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid was founded in 2019.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Acme Grid is headquartered in Rotterdam</summary>
+    <div>Acme Grid is headquartered in Rotterdam.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid is headquartered in Rotterdam.</q></div></div></details>
+      </div></div><div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">supersession: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Launch a self-serve free tier</summary>
+    <div>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle. The alternative rejected was a sales-only motion.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Discontinue on-prem installations</summary>
+    <div>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU. The stated rationale was maintenance cost and security patching burden.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md</a> <q>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU.</q></div></div></details>
+      </div></div><div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">supersession: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Launch a self-serve free tier</summary>
+    <div>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle. The alternative rejected was a sales-only motion.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Offer on-prem installations for enterprise customers</summary>
+    <div>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account. This was chosen over a pure cloud-only model because European manufacturers required data residency.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account.</q></div></div></details>
+      </div></div><div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">supersession: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Launch a self-serve free tier</summary>
+    <div>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle. The alternative rejected was a sales-only motion.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to launch a self-serve free tier to shorten the sales cycle.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Raise Team plan price from EUR 390 to EUR 490</summary>
+    <div>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits. The alternative considered was introducing a usage-based add-on instead. Acme Grid offers annual billing at a 15 percent discount on all paid plans.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md</a> <q>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits.</q></div></div></details>
+      </div></div><div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">supersession: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Discontinue on-prem installations</summary>
+    <div>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU. The stated rationale was maintenance cost and security patching burden.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md</a> <q>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Offer on-prem installations for enterprise customers</summary>
+    <div>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account. This was chosen over a pure cloud-only model because European manufacturers required data residency.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account.</q></div></div></details>
+      </div></div><div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">supersession: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Discontinue on-prem installations</summary>
+    <div>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU. The stated rationale was maintenance cost and security patching burden.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/faq.md</a> <q>Acme Grid decided to discontinue on-prem installations and move enterprise customers to a dedicated cloud region in the EU.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Raise Team plan price from EUR 390 to EUR 490</summary>
+    <div>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits. The alternative considered was introducing a usage-based add-on instead. Acme Grid offers annual billing at a 15 percent discount on all paid plans.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md</a> <q>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits.</q></div></div></details>
+      </div></div><div style="margin:12px 0">
+      <div style="color:var(--gap);font-size:13px;font-weight:600">supersession: Test fixture pair is a known conflict.</div>
+      <div class="pair">
+        <details><summary><span class="badge b-cited">cited</span>Offer on-prem installations for enterprise customers</summary>
+    <div>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account. This was chosen over a pure cloud-only model because European manufacturers required data residency.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/index.md</a> <q>Acme Grid decided to offer on-prem installations for enterprise customers, with a dedicated solutions engineer assigned to each account.</q></div></div></details><details><summary><span class="badge b-cited">cited</span>Raise Team plan price from EUR 390 to EUR 490</summary>
+    <div>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits. The alternative considered was introducing a usage-based add-on instead. Acme Grid offers annual billing at a 15 percent discount on all paid plans.</div><div class="cite"><div>↳ <a href="file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md">file:///Users/jackcollins/Code/company-in-a-bottle/fixtures/sample-company/pricing.md</a> <q>Acme Grid decided to raise the Team plan price from EUR 390 to EUR 490 per month, citing infrastructure costs and expanded seat limits.</q></div></div></details>
+      </div></div>
+
+<h2>Questions only the company can answer</h2>
+<div class="q"><div class="area">support</div>What is the escalation path for a Sev-1 incident?</div><div class="q"><div class="area">pricing</div>Can Enterprise discounts exceed 15 percent?</div><div class="q"><div class="area">operations</div>Who owns the EU dedicated region capacity planning?</div>
+
+<h2>Starter Pack (draft)</h2>
+<p class="sub">Enabled apps: <code>crm</code> <code>support</code> <code>documents</code> <code>memory</code> <code>projects</code> <code>agents</code> <code>automations</code> ·
+    agent roles drafted (disabled): <code>inbound-triage</code> <code>onboarding-guide</code> ·
+    external-effect writes always pause for human approval.</p>
+
+<footer>
+  Compiled by <a href="https://github.com/OwnEverythingAI/company-in-a-bottle">company-in-a-bottle</a> ·
+  model: mock-model (offline demo — deterministic fixture extractor) ·
+  6 model calls, 14874 tokens ·
+  badges: <span class="badge b-cited">cited</span>=traceable to source,
+  <span class="badge b-inferred">inferred</span>=model inference,
+  <span class="badge b-gap">gap</span>=unanswered question.
+  Import into OwnEverything with <code>bottle pour</code>.
+</footer>
+</div></body></html>
