@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://owneverything.ai/schemas/bottle-memory-entry.schema.json",
+  "title": "Bottle Memory Entry",
+  "description": "Frozen snapshot of OwnEverything's CreateMemoryEntry contract (packages/contracts/src/memory.ts, Apache-2.0, credited in NOTICE), plus compiler additions: badge, citations, supersedes. Every field of the base contract that OwnEverything accepts is preserved so entries import via memory.entry.create without transformation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "title", "body", "badge"],
+  "properties": {
+    "kind": {
+      "enum": ["fact", "decision", "playbook", "learning"],
+      "description": "OwnEverything MemoryEntryKind."
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "body": { "type": "string", "minLength": 1, "maxLength": 20000 },
+    "scopeKind": {
+      "enum": ["workspace", "customer", "project"],
+      "default": "workspace",
+      "description": "OwnEverything MemoryScopeKind."
+    },
+    "scopeId": {
+      "type": ["string", "null"],
+      "description": "Identifier of the scoped record; null when scopeKind is workspace."
+    },
+    "scopeLabel": { "type": ["string", "null"], "maxLength": 200 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 },
+      "maxItems": 30
+    },
+    "sourceKind": {
+      "enum": ["manual", "agent", "slack_thread", "external"],
+      "const": "external",
+      "description": "Bottled entries are always 'external' provenance."
+    },
+    "sourceRef": {
+      "type": ["string", "null"],
+      "maxLength": 500,
+      "description": "Primary source: URL (with fragment anchor) or file path (with line range) or transcript timestamp."
+    },
+    "changeNote": { "type": ["string", "null"], "maxLength": 500 },
+
+    "badge": {
+      "enum": ["cited", "inferred", "gap"],
+      "description": "Compiler addition. Epistemic status; 'gap' entries carry a question, not a claim."
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "quote"],
+        "properties": {
+          "ref": { "type": "string", "maxLength": 500 },
+          "quote": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "Short attributed quote (at most one sentence)."
+          },
+          "retrievedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "description": "Compiler addition. Required for badge=cited; the basis stated for badge=inferred."
+    },
+    "supersedes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Compiler addition. Entry ids of earlier decisions this one reverses; drives the decision timeline."
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Compiler addition. Required for badge=inferred; null otherwise."
+    },
+    "question": {
+      "type": ["string", "null"],
+      "maxLength": 500,
+      "description": "Compiler addition. Required for badge=gap: the question only the company can answer."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "badge": { "const": "cited" } } },
+      "then": { "required": ["citations", "sourceRef"] }
+    },
+    {
+      "if": { "properties": { "badge": { "const": "inferred" } } },
+      "then": { "required": ["citations", "confidence"] }
+    },
+    {
+      "if": { "properties": { "badge": { "const": "gap" } } },
+      "then": { "required": ["question"] }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "company-in-a-bottle",
+  "version": "0.0.1",
+  "description": "Point it at a company's public footprint — get cited Business Memory, a shareable dossier, and a seeded workspace any AI agent can act in.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OwnEverythingAI/company-in-a-bottle.git"
+  },
+  "bin": {
+    "bottle": "./src/cli.mjs"
+  },
+  "files": [
+    "skills/",
+    "schemas/",
+    "LICENSE",
+    "NOTICE",
+    "ACCESS.md",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "agent",
+    "skill",
+    "business-memory",
+    "company-brain",
+    "knowledge-compilation",
+    "onboarding",
+    "owneverything"
+  ],
+  "private": true
+}

@@ -1,0 +1,21 @@
+# NOTICE
+
+This product includes software developed as part of the Fireworks Ultra-Fast
+Buildathon (December 14–20, 2026), built with Fireworks Nexus and the
+open-weight DeepSeek V4.1 Flash model.
+
+## Prior work and credits
+
+- The Business Memory entry schema used by the `.bottle` format is a frozen
+  snapshot of the `CreateMemoryEntry` contract from the OwnEverything project
+  (https://github.com/OwnEverythingAI/owneverything), Apache-2.0. The schema is
+  referenced and credited, not copied; OwnEverything is not affiliated with or
+  responsible for this project.
+- The pattern of LLM-compiled knowledge bases originates with Andrej Karpathy's
+  "LLM wiki" idea (https://x.com/karpathy/status/2039805659525644595), and is
+  notably implemented by sage-wiki (https://github.com/xoai/sage-wiki), MIT.
+  This project takes a different output: typed business memory and a
+  configured workspace, rather than a wiki.
+- Material AI assistance: the majority of this codebase is written with AI
+  coding assistance via Fireworks Nexus, as disclosed in the Buildathon
+  submission.
